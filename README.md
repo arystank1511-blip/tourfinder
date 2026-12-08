@@ -7,6 +7,12 @@ Backend in **Python (FastAPI, async SQLAlchemy, PostgreSQL)**, frontend in **Vue
 Search with filters → tour page → booking (seats held for 15 min) → payment page → webhook → "Paid"
 ```
 
+![Search](docs/search.png)
+
+| Tour page and booking form | Boarding pass after payment |
+|---|---|
+| ![Tour](docs/tour.png) | ![Paid](docs/paid.png) |
+
 ## What the project shows
 
 **Backend**
