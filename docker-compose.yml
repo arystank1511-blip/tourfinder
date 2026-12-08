@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tours
+      POSTGRES_PASSWORD: tours
+      POSTGRES_DB: tours
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tours"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      TOURS_DATABASE_URL: postgresql+asyncpg://tours:tours@db:5432/tours
+      TOURS_PAYMENT_WEBHOOK_SECRET: ${TOURS_PAYMENT_WEBHOOK_SECRET:-change-me-in-production}
+      TOURS_CORS_ORIGINS: '["http://localhost:8080"]'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
