@@ -1,5 +1,7 @@
 # TourFinder
 
+[![CI](https://github.com/arystank1511-blip/tourfinder/actions/workflows/ci.yml/badge.svg)](https://github.com/arystank1511-blip/tourfinder/actions/workflows/ci.yml)
+
 Tour search and booking: the full path from search to a paid booking.
 Backend in **Python (FastAPI, async SQLAlchemy, PostgreSQL)**, frontend in **Vue 3 (Composition API, TypeScript, Pinia, Vite)**.
 
